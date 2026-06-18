@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>팀장님 눈을 피해</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 시작 화면 -->
+    <div id="start-screen" class="screen active">
+      <div class="start-card">
+        <div class="title-badge">STEALTH OFFICE</div>
+        <h1 class="game-title">팀장님 눈을 피해</h1>
+        <p class="game-subtitle">아이템 3개를 모아 보안검색대로!</p>
+
+        <form id="start-form">
+          <label class="field-label" for="player-name">플레이어 이름</label>
+          <input
+            type="text"
+            id="player-name"
+            maxlength="12"
+            placeholder="이름을 입력하세요"
+            autocomplete="off"
+          />
+
+          <span class="field-label">난이도</span>
+          <div class="difficulty-group" role="radiogroup" aria-label="난이도 선택">
+            <label class="difficulty-option">
+              <input type="radio" name="difficulty" value="easy" checked />
+              <span class="difficulty-card">
+                <strong>쉬움</strong>
+                <small>긴 업무 시간 · 짧은 감시</small>
+              </span>
+            </label>
+            <label class="difficulty-option">
+              <input type="radio" name="difficulty" value="normal" />
+              <span class="difficulty-card">
+                <strong>보통</strong>
+                <small>균형 잡힌 난이도</small>
+              </span>
+            </label>
+            <label class="difficulty-option">
+              <input type="radio" name="difficulty" value="hard" />
+              <span class="difficulty-card">
+                <strong>어려움</strong>
+                <small>짧은 업무 시간 · 긴 감시</small>
+              </span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-start">게임 시작</button>
+        </form>
+
+        <div class="controls-hint">
+          <p><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> 방향키로 이동</p>
+          <p><kbd>Space</kbd> 누르고 있으면 일하는 척 — 메일에 닿아도 ♥ 유지</p>
+          <p>☕ 커피 · 💊 알약 — 효과는 일정 시간, 매 업무마다 다시 등장</p>
+          <p>메일 충돌 시 ♥ 감소 + 랜덤 메일 팝업 표시</p>
+          <p>팀장님이 뒤돌아볼 때 들키면 즉시 게임 오버!</p>
+          <p>팀장님 업무 중에만 아이템 등장 — 감시 중에는 숨김</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 게임 화면 -->
+    <div id="game-screen" class="screen">
+      <header class="game-hud">
+        <div class="hud-left">
+          <span id="hud-name" class="hud-name">플레이어</span>
+          <span id="hud-difficulty" class="hud-tag">보통</span>
+          <span id="hud-lives" class="hud-lives" title="목숨">♥♥♥</span>
+        </div>
+        <div class="hud-center">
+          <span id="hud-timer" class="hud-timer">60</span>
+          <span class="hud-timer-label">초</span>
+        </div>
+        <div class="hud-right">
+          <span id="hud-items" class="hud-items" title="수집 아이템">
+            <span id="item-badge" class="item-slot">🪪</span>
+            <span id="item-laptop" class="item-slot">💻</span>
+            <span id="item-bag" class="item-slot">🎒</span>
+            <span id="item-coffee" class="item-slot item-bonus" title="보너스: 속도 UP">☕</span>
+            <span id="item-pill" class="item-slot item-bonus" title="보너스: 메일 면역">💊</span>
+          </span>
+          <button id="btn-pause" type="button" class="btn-icon" title="일시정지">⏸</button>
+        </div>
+      </header>
+
+      <div class="canvas-wrap">
+        <canvas id="game-canvas" width="800" height="560"></canvas>
+      </div>
+
+      <footer class="game-footer">
+        <span id="hud-status">사원증 · 노트북 · 가방을 찾아 보안검색대로!</span>
+      </footer>
+    </div>
+
+    <!-- 오버레이 (일시정지 / 게임오버 / 클리어) -->
+    <div id="overlay" class="overlay hidden">
+      <div class="overlay-card">
+        <h2 id="overlay-title">일시정지</h2>
+        <p id="overlay-message"></p>
+        <div class="overlay-actions">
+          <button id="btn-resume" type="button" class="btn-secondary hidden">계속하기</button>
+          <button id="btn-restart" type="button" class="btn-primary">다시 시작</button>
+          <button id="btn-menu" type="button" class="btn-secondary">메인으로</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
